@@ -1,65 +1,131 @@
-import Image from "next/image";
+import Image from 'next/image';
+import Navbar from '@/components/Navbar';
+
+const biodataItems = [
+  { icon: '🎂', label: 'Tanggal Lahir', value: '25 Oktober 2010' },
+  { icon: '📧', label: 'Email', value: 'gilanggg567@gmail.com' },
+  { icon: '📱', label: 'No Telp', value: '081339674215' },
+  { icon: '🎓', label: 'Universitas', value: 'Universitas Primakara' },
+];
+
+const experiences = [
+  {
+    num: '01',
+    title: 'Panitia Seminar Teknologi',
+    desc: 'Menjadi koordinator perlengkapan pada Seminar Teknologi 2026 — memastikan seluruh kebutuhan teknis dan logistik terpenuhi dengan baik.',
+    tag: 'Organisasi',
+  },
+  {
+    num: '02',
+    title: 'Owner Es Kelapa Muda',
+    desc: 'Mengelola usaha minuman es kelapa muda, mulai dari manajemen stok, operasional harian, hingga strategi promosi produk.',
+    tag: 'Wirausaha',
+  },
+  {
+    num: '03',
+    title: 'Trader',
+    desc: 'Belajar dan mempraktikkan trading di pasar keuangan — menganalisis tren pasar dan membuat keputusan investasi berdasarkan data.',
+    tag: 'Finansial',
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <>
+      <Navbar />
+
+      {/* ── Hero / About ── */}
+      <section id="about" className="hero">
+        <div className="hero-content">
+          {/* Profile Image */}
+          <div className="profile-wrapper fade-up fade-up-1">
+            <div className="profile-ring" />
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src="/gilang-foto.jpeg"
+              alt="Foto Profil Moch Gilang Romadhon"
+              width={200}
+              height={200}
+              className="profile-img"
+              priority
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          </div>
+
+          {/* Intro */}
+          <div className="intro">
+            <h1 className="fade-up fade-up-2">MOCH GILANG ROMADHON</h1>
+
+            <p className="fade-up fade-up-3">
+              Mahasiswa <span>Universitas Primakara</span> yang memiliki minat
+              dalam <span>Web Development</span> dan <span>Database</span>.
+              Bersemangat membangun solusi digital yang berdampak.
+            </p>
+
+            <div className="badges fade-up fade-up-3">
+              <span className="badge">🖥️ Web Developer</span>
+              <span className="badge">🗃️ Database</span>
+              <span className="badge">📈 Trader</span>
+            </div>
+
+            <a
+              href="https://wa.me/6281339674215"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-wa fade-up fade-up-4"
+              id="contact-btn"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                <path d="M12 0C5.373 0 0 5.373 0 12c0 2.117.552 4.1 1.513 5.824L.057 23.854a.375.375 0 0 0 .459.459l6.03-1.456A11.945 11.945 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.72 9.72 0 0 1-4.953-1.354l-.355-.211-3.676.888.904-3.58-.231-.368A9.718 9.718 0 0 1 2.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+              </svg>
+              Contact Me
+            </a>
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* ── Biodata ── */}
+      <section id="biodata" className="section">
+        <div className="section-inner">
+          <h2 className="section-title">Biodata</h2>
+          <p className="section-sub">Informasi pribadi dan kontak.</p>
+
+          <div className="biodata-grid">
+            {biodataItems.map((item) => (
+              <div key={item.label} className="biodata-item">
+                <div className="biodata-icon">{item.icon}</div>
+                <div>
+                  <div className="biodata-label">{item.label}</div>
+                  <div className="biodata-value">{item.value}</div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Experience ── */}
+      <section id="experience" className="section section-dark">
+        <div className="section-inner">
+          <h2 className="section-title">Experience</h2>
+          <p className="section-sub">Pengalaman organisasi, wirausaha, dan profesional.</p>
+
+          <div className="card-container">
+            {experiences.map((exp) => (
+              <div key={exp.num} className="card">
+                <div className="card-number">{exp.num}</div>
+                <h3>{exp.title}</h3>
+                <p>{exp.desc}</p>
+                <span className="card-tag">{exp.tag}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Footer ── */}
+      <footer className="footer">
+        <p>© {new Date().getFullYear()} <span>Moch Gilang Romadhon</span>. All rights reserved.</p>
+      </footer>
+    </>
   );
 }
